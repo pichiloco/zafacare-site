@@ -1,0 +1,187 @@
+---
+const WHATSAPP = "https://wa.me/19394269376?text=Hola%2C%20quiero%20agendar%20una%20limpieza%20de%20zafacón";
+---
+
+<header class="site-header">
+	<div class="wrap bar">
+		<a href="#top" class="wordmark">
+			Zafa<span>Care</span>
+		</a>
+
+		<button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" id="navToggle">
+			<span></span>
+			<span class="sr-only">Abrir menú</span>
+		</button>
+
+		<nav id="primary-nav" class="primary-nav">
+			<a href="#servicios">Servicios</a>
+			<a href="#proceso">Cómo funciona</a>
+			<a href="#testimonios">Testimonios</a>
+			<a href="#cobertura">Cobertura</a>
+			<a href={WHATSAPP} class="btn btn-primary btn-nav" target="_blank" rel="noopener">
+				Agenda por WhatsApp
+			</a>
+		</nav>
+	</div>
+</header>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 40;
+		background: var(--caribe);
+		border-bottom: 1px solid rgba(247, 251, 250, 0.14);
+	}
+
+	.bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-block: 0.9rem;
+	}
+
+	.wordmark {
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: 1.4rem;
+		color: var(--espuma);
+		text-decoration: none;
+		letter-spacing: -0.01em;
+	}
+
+	.wordmark span {
+		color: var(--agua);
+	}
+
+	.primary-nav {
+		display: flex;
+		align-items: center;
+		gap: 1.8rem;
+	}
+
+	.primary-nav a:not(.btn) {
+		color: var(--espuma);
+		text-decoration: none;
+		font-weight: 500;
+		font-size: var(--step--1);
+		opacity: 0.92;
+	}
+
+	.primary-nav a:not(.btn):hover {
+		opacity: 1;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+
+	.btn-nav {
+		padding: 0.65em 1.2em;
+		font-size: var(--step--1);
+	}
+
+	.nav-toggle {
+		display: none;
+		background: none;
+		border: none;
+		width: 2.4rem;
+		height: 2.4rem;
+		cursor: pointer;
+		position: relative;
+	}
+
+	.nav-toggle span {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 1.4rem;
+		height: 2px;
+		background: var(--espuma);
+		transform: translate(-50%, -50%);
+		box-shadow: 0 -7px 0 var(--espuma), 0 7px 0 var(--espuma);
+		transition: box-shadow 0.2s ease;
+	}
+
+	.nav-toggle[aria-expanded="true"] span {
+		box-shadow: none;
+		background: transparent;
+	}
+
+	.nav-toggle[aria-expanded="true"] span::before,
+	.nav-toggle[aria-expanded="true"] span::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 1.4rem;
+		height: 2px;
+		background: var(--espuma);
+	}
+
+	.nav-toggle[aria-expanded="true"] span::before {
+		transform: rotate(45deg);
+	}
+
+	.nav-toggle[aria-expanded="true"] span::after {
+		transform: rotate(-45deg);
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
+	@media (max-width: 760px) {
+		.nav-toggle {
+			display: block;
+		}
+
+		.primary-nav {
+			position: absolute;
+			top: 100%;
+			left: 0;
+			right: 0;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0;
+			background: var(--caribe-deep);
+			max-height: 0;
+			overflow: hidden;
+			transition: max-height 0.28s ease;
+		}
+
+		.primary-nav.is-open {
+			max-height: 22rem;
+		}
+
+		.primary-nav a:not(.btn) {
+			padding: 0.9rem var(--edge);
+			border-bottom: 1px solid rgba(247, 251, 250, 0.1);
+		}
+
+		.btn-nav {
+			margin: 1rem var(--edge);
+		}
+	}
+</style>
+
+<script>
+	const toggle = document.getElementById("navToggle");
+	const nav = document.getElementById("primary-nav");
+
+	toggle?.addEventListener("click", () => {
+		const expanded = toggle.getAttribute("aria-expanded") === "true";
+		toggle.setAttribute("aria-expanded", String(!expanded));
+		nav?.classList.toggle("is-open");
+	});
+
+	nav?.querySelectorAll("a").forEach((link) => {
+		link.addEventListener("click", () => {
+			toggle?.setAttribute("aria-expanded", "false");
+			nav.classList.remove("is-open");
+		});
+	});
+</script>

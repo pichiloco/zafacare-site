@@ -1,0 +1,57 @@
+---
+// Figures pulled from ZafaCare's public Instagram bio and launch post copy
+// (@zafacarewm). Confirm exact current numbers with the client before launch.
+const stats = [
+	{ value: "5,000+", label: "zafacones limpiados" },
+	{ value: "153", label: "familias atendidas" },
+	{ value: "100%", label: "libre de olores, garantizado" },
+];
+---
+
+<section class="stats-band">
+	<div class="wrap stats-grid">
+		{
+			stats.map((stat) => (
+				<div class="stat reveal">
+					<p class="stat-value">{stat.value}</p>
+					<p class="stat-label">{stat.label}</p>
+				</div>
+			))
+		}
+	</div>
+</section>
+
+<style>
+	.stats-band {
+		background: var(--carbon);
+		color: var(--espuma);
+		padding-block: 2.4rem;
+	}
+
+	.stats-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.5rem;
+		text-align: center;
+	}
+
+	.stat-value {
+		font-family: var(--font-mono);
+		font-weight: 600;
+		font-size: var(--step-3);
+		color: var(--agua);
+	}
+
+	.stat-label {
+		margin-top: 0.3rem;
+		font-size: var(--step--1);
+		color: rgba(247, 251, 250, 0.75);
+	}
+
+	@media (max-width: 640px) {
+		.stats-grid {
+			grid-template-columns: 1fr;
+			gap: 1.6rem;
+		}
+	}
+</style>

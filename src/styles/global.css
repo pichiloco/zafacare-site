@@ -1,0 +1,179 @@
+/* ========================================================================
+   ZafaCare — design tokens
+   Palette named after the subject's own world: Caribbean water, the
+   flamboyán tree, palm green, foam, and the charcoal of a dirty bin.
+   ======================================================================== */
+
+:root {
+  /* Color */
+  --espuma: #f7fbfa;       /* foam white — page base */
+  --espuma-dim: #eaf2f1;   /* recessed panels */
+  --caribe: #0e7c86;       /* Caribbean teal — primary */
+  --caribe-deep: #0a5a62;  /* pressed / hover state */
+  --agua: #4fd1e8;         /* clear water — bright accent, sparingly */
+  --flamboyan: #ff5a36;    /* coral-red — the one CTA color */
+  --flamboyan-deep: #e0431f;
+  --palma: #1f8a55;        /* palm green — eco mentions only */
+  --carbon: #12201f;       /* near-black, green-tinted — text, "before" state */
+  --carbon-60: rgba(18, 32, 31, 0.6);
+  --carbon-35: rgba(18, 32, 31, 0.35);
+  --carbon-12: rgba(18, 32, 31, 0.12);
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", "Arial Black", sans-serif;
+  --font-body: "Public Sans", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", monospace;
+
+  /* Scale */
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.6rem, 1.4rem + 1vw, 2.1rem);
+  --step-3: clamp(2.1rem, 1.7rem + 2vw, 3.2rem);
+  --step-4: clamp(2.6rem, 2rem + 3.2vw, 4.6rem);
+
+  /* Layout */
+  --content-max: 72rem;
+  --edge: clamp(1.25rem, 4vw, 3rem);
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--espuma);
+  color: var(--carbon);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--carbon);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--agua);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--edge);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--caribe-deep);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--step--1);
+  padding: 0.9em 1.5em;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.btn-primary {
+  background: var(--flamboyan);
+  color: var(--espuma);
+  box-shadow: 0 10px 24px -10px rgba(255, 90, 54, 0.55);
+}
+
+.btn-primary:hover {
+  background: var(--flamboyan-deep);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--espuma);
+  border: 1.5px solid rgba(247, 251, 250, 0.4);
+}
+
+.btn-ghost:hover {
+  border-color: var(--espuma);
+  transform: translateY(-2px);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

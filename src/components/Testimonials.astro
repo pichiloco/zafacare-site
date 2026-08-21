@@ -1,0 +1,88 @@
+---
+// Placeholder quotes — swap for real customer reviews (Google, Instagram
+// comments, WhatsApp screenshots) before launch. Names are generic on
+// purpose until real, attributable testimonials are provided.
+const testimonials = [
+	{
+		quote: "El zafacón llevaba años con mal olor y en un ratito quedó como nuevo. Ni se compara.",
+		who: "Clienta residencial — San Juan",
+	},
+	{
+		quote: "Llegaron a la hora acordada y no tuve que estar pendiente de nada. Súper fácil de agendar.",
+		who: "Cliente residencial — Bayamón",
+	},
+	{
+		quote: "Se lo recomendé a toda la calle. Ahora varios vecinos usan ZafaCare cada mes.",
+		who: "Clienta residencial — Caguas",
+	},
+];
+---
+
+<section class="testimonials" id="testimonios">
+	<div class="wrap">
+		<p class="eyebrow">Testimonios</p>
+		<h2 class="testimonials-title">Lo que dicen las familias que ya lo probaron</h2>
+
+		<div class="testimonials-grid">
+			{
+				testimonials.map((t) => (
+					<figure class="testimonial-card reveal">
+						<blockquote>“{t.quote}”</blockquote>
+						<figcaption>{t.who}</figcaption>
+					</figure>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.testimonials {
+		padding-block: clamp(3.5rem, 7vw, 6rem);
+	}
+
+	.testimonials-title {
+		font-size: var(--step-3);
+		max-width: 22ch;
+		margin-top: 0.4rem;
+	}
+
+	.testimonials-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.4rem;
+		margin-top: 2.6rem;
+	}
+
+	.testimonial-card {
+		margin: 0;
+		background: var(--caribe);
+		color: var(--espuma);
+		border-radius: var(--radius-md);
+		padding: 1.8rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.2rem;
+		justify-content: space-between;
+	}
+
+	.testimonial-card blockquote {
+		margin: 0;
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: var(--step-0);
+		line-height: 1.35;
+	}
+
+	.testimonial-card figcaption {
+		font-family: var(--font-mono);
+		font-size: var(--step--1);
+		color: rgba(247, 251, 250, 0.85);
+	}
+
+	@media (max-width: 900px) {
+		.testimonials-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

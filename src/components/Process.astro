@@ -1,0 +1,113 @@
+---
+const steps = [
+	{
+		n: "01",
+		title: "Agenda",
+		copy: "Escríbenos por WhatsApp con tu dirección y municipio. Te confirmamos día y hora.",
+	},
+	{
+		n: "02",
+		title: "Limpiamos",
+		copy: "Llegamos con nuestro equipo de presión, jabón y desinfectante. Tú no tienes que estar en casa.",
+	},
+	{
+		n: "03",
+		title: "Disfruta",
+		copy: "Tu zafacón queda limpio, desinfectado y sin mal olor. Te avisamos cuando terminamos.",
+	},
+];
+---
+
+<section class="process" id="proceso">
+	<div class="wrap">
+		<p class="eyebrow">Cómo funciona</p>
+		<h2 class="process-title">Tres pasos, cero esfuerzo de tu parte</h2>
+
+		<ol class="process-steps">
+			{
+				steps.map((step, i) => (
+					<li class="process-step reveal">
+						<span class="step-n">{step.n}</span>
+						<div>
+							<h3>{step.title}</h3>
+							<p>{step.copy}</p>
+						</div>
+						{i < steps.length - 1 && <span class="step-connector" aria-hidden="true" />}
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</section>
+
+<style>
+	.process {
+		padding-block: clamp(3.5rem, 7vw, 6rem);
+		background: var(--espuma-dim);
+	}
+
+	.process-title {
+		font-size: var(--step-3);
+		max-width: 22ch;
+		margin-top: 0.4rem;
+	}
+
+	.process-steps {
+		list-style: none;
+		margin: 2.6rem 0 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 2rem;
+		counter-reset: step;
+	}
+
+	.process-step {
+		position: relative;
+	}
+
+	.step-n {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: var(--step-1);
+		font-weight: 600;
+		color: var(--flamboyan);
+	}
+
+	.process-step h3 {
+		margin-top: 0.6rem;
+		font-size: var(--step-1);
+	}
+
+	.process-step p {
+		margin-top: 0.5rem;
+		color: var(--carbon-60);
+		font-size: var(--step--1);
+	}
+
+	.step-connector {
+		position: absolute;
+		top: 0.85rem;
+		left: calc(100% + 1rem);
+		width: 1.5rem;
+		height: 1.5px;
+		background: repeating-linear-gradient(
+			to right,
+			var(--carbon-35) 0,
+			var(--carbon-35) 6px,
+			transparent 6px,
+			transparent 12px
+		);
+	}
+
+	@media (max-width: 860px) {
+		.process-steps {
+			grid-template-columns: 1fr;
+			gap: 1.8rem;
+		}
+
+		.step-connector {
+			display: none;
+		}
+	}
+</style>

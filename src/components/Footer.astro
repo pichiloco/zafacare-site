@@ -1,0 +1,101 @@
+---
+const YEAR = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+	<div class="wrap footer-grid">
+		<div>
+			<p class="wordmark">
+				Zafa<span>Care</span>
+			</p>
+			<p class="footer-tag">Limpieza profesional de zafacones en Puerto Rico.</p>
+		</div>
+
+		<div class="footer-col">
+			<p class="footer-heading">Contacto</p>
+			<a href="tel:+19394269376">(939) 426-9376</a>
+			<a href="https://www.instagram.com/zafacarewm/" target="_blank" rel="noopener">@zafacarewm</a>
+		</div>
+
+		<div class="footer-col">
+			<p class="footer-heading">Síguenos</p>
+			<p class="hashtags">#ZafaCare #CleanBins #FreshHome #PuertoRicoClean</p>
+		</div>
+	</div>
+
+	<div class="wrap footer-bottom">
+		<p>© {YEAR} ZafaCare. Hecho con orgullo en Puerto Rico.</p>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		background: var(--caribe-deep);
+		color: var(--espuma);
+		padding-top: 3rem;
+	}
+
+	.footer-grid {
+		display: grid;
+		grid-template-columns: 1.4fr 1fr 1fr;
+		gap: 2rem;
+		padding-bottom: 2.4rem;
+		border-bottom: 1px solid rgba(247, 251, 250, 0.14);
+	}
+
+	.wordmark {
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: 1.3rem;
+		margin: 0;
+	}
+
+	.wordmark span {
+		color: var(--agua);
+	}
+
+	.footer-tag {
+		margin-top: 0.6rem;
+		color: rgba(247, 251, 250, 0.75);
+		font-size: var(--step--1);
+		max-width: 24ch;
+	}
+
+	.footer-heading {
+		font-family: var(--font-mono);
+		font-size: var(--step--1);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--espuma);
+		margin: 0 0 0.7rem;
+	}
+
+	.footer-col a {
+		display: block;
+		text-decoration: none;
+		color: var(--espuma);
+		margin-bottom: 0.4rem;
+		font-size: var(--step--1);
+	}
+
+	.footer-col a:hover {
+		text-decoration: underline;
+	}
+
+	.hashtags {
+		font-size: var(--step--1);
+		color: rgba(247, 251, 250, 0.75);
+	}
+
+	.footer-bottom {
+		padding-block: 1.2rem;
+		font-size: var(--step--1);
+		color: rgba(247, 251, 250, 0.6);
+	}
+
+	@media (max-width: 700px) {
+		.footer-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
